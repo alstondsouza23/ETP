@@ -1,0 +1,21 @@
+{
+  "name": "abhedya",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Abhedya monorepo convenience scripts. Each application still has its own package.json.",
+  "scripts": {
+    "mobile": "npm --prefix mobile start",
+    "admin": "npm --prefix admin-web run dev",
+    "server": "npm --prefix server run dev",
+    "risk": "sh -c 'cd risk && .venv/bin/uvicorn app.main:app --reload --port ${RISK_SERVICE_PORT:-8000}'",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  },
+  "dependencies": {
+    "expo": "^58.0.25"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}
